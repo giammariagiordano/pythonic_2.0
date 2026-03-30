@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-card">
+            <div>
+                <h1>Commit-by-Commit Code Smell Analytics</h1>
+                <p class="hero-copy">
+                    Upload a CSV of Python projects, mine each repository commit by commit, and
+                    correlate ML-specific smells, pythonic constructs, refactorable idioms, and control metrics.
+                </p>
+            </div>
+            <div class="hero-accent">
+                <div class="accent-grid"></div>
+            </div>
+        </section>
+
+        <section class="panel upload-panel">
+            <div>
+                <h2>Start a New Analysis</h2>
+                <p>Start from a CSV or from a local folder that already contains Git projects.</p>
+            </div>
+            <div class="input-stack">
+                <form id="upload-form" class="upload-form">
+                    <label class="file-input">
+                        <span>Select CSV</span>
+                        <input id="csv-file" type="file" name="file" accept=".csv" required>
+                    </label>
+                    <button type="submit">Queue From CSV</button>
+                </form>
+                <form id="directory-form" class="upload-form">
+                    <label class="path-input">
+                        <span>Projects Folder Path</span>
+                        <div class="path-input-row">
+                            <input id="directory-path" type="text" placeholder="/absolute/path/to/folder-containing-projects" required>
+                            <button id="browse-directory" type="button" class="ghost-button">Browse</button>
+                        </div>
+                    </label>
+                    <button type="submit">Queue From Folder</button>
+                </form>
+            </div>
+            <p id="upload-feedback" class="feedback"></p>
+        </section>
+
+        <section class="workspace-grid">
+            <aside class="panel run-panel">
+                <div class="panel-heading">
+                    <h2>Analysis Runs</h2>
+                    <button id="refresh-runs" class="ghost-button" type="button">Refresh</button>
+                </div>
+                <div id="runs-list" class="run-list"></div>
+            </aside>
+
+            <section class="panel dashboard-panel">
+                <div id="dashboard-empty" class="empty-state">
+                    <h2>No Project Selected</h2>
+                    <p>Pick a run and a project tab to inspect frequencies, commit trends, and control variables.</p>
+                </div>
+
+                <div id="dashboard-content" class="hidden">
+                    <div class="panel-heading">
+                        <div>
+                            <p id="selected-run-label" class="eyebrow"></p>
+                            <h2 id="project-title"></h2>
+                        </div>
+                        <div id="project-actions" class="action-row"></div>
+                    </div>
+
+                    <div id="export-actions" class="export-row"></div>
+
+                    <div id="project-tabs" class="tab-row"></div>
+
+                    <div id="project-summary" class="summary-grid"></div>
+
+                    <div class="panel split-panel">
+                        <div>
+                            <h3>Frequency Snapshot</h3>
+                            <div class="table-grid">
+                                <div>
+                                    <h4>ML-Specific Smells</h4>
+                                    <div id="ml-table"></div>
+                                </div>
+                                <div>
+                                    <h4>Pythonic Constructs</h4>
+                                    <div id="pythonic-table"></div>
+                                </div>
+                                <div>
+                                    <h4>Refactorable Pythonic Opportunities</h4>
+                                    <div id="refactorable-table"></div>
+                                </div>
+                                <div>
+                                    <h4>Python-Specific Smells</h4>
+                                    <div id="python-specific-table"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel split-panel">
+                        <div class="chart-panel">
+                            <div class="chart-heading">
+                                <h3>Commit Trend</h3>
+                                <p>Explore one metric at a time, click a commit, and inspect the exact values behind each peak.</p>
+                            </div>
+                            <div class="trend-toolbar">
+                                <label class="trend-control">
+                                    <span>Metric</span>
+                                    <select id="trend-metric-select"></select>
+                                </label>
+                                <div id="trend-summary-chip" class="trend-summary-chip"></div>
+                            </div>
+                            <p id="trend-context-note" class="metric-caption"></p>
+                            <div class="trend-chart-shell">
+                                <svg id="trend-chart" viewBox="0 0 800 260" preserveAspectRatio="none"></svg>
+                                <div id="trend-tooltip" class="trend-tooltip hidden"></div>
+                            </div>
+                            <h4 class="trend-subtitle">Top 5 Commits By Selected Metric</h4>
+                            <div id="trend-peak-list" class="trend-peak-list"></div>
+                            <p class="metric-caption">These cards are ranked by metric value, not by chronological commit order.</p>
+                            <h4 class="trend-subtitle">Selected Commit Details</h4>
+                            <div id="trend-detail" class="trend-detail"></div>
+                        </div>
+                        <div class="metrics-panel">
+                            <h3>Latest Control Metrics</h3>
+                            <div id="metrics-list" class="metric-list"></div>
+                            <h3 class="subpanel-title">Analyzer Health</h3>
+                            <div id="metadata-list" class="metadata-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel split-panel">
+                        <div>
+                            <h3>Commit-Level Observation Table</h3>
+                            <p class="metric-caption">Each row is one analyzed commit, with explicit columns for smells, idioms, and control variables.</p>
+                            <div id="granular-table"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel split-panel">
+                        <div>
+                            <h3>Compact Commit Log</h3>
+                            <div id="commit-table"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

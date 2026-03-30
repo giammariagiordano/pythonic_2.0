@@ -1,0 +1,9 @@
+numpy==1.16.6
+pandas==0.24.2
+pathos==0.2.8
+PyGithub==2.4.0
+requests==2.27.1
+scikit_learn==1.0.2
+setuptools==58.0.4
+sphinx_rtd_theme==2.0.0
+sympy==1.9
